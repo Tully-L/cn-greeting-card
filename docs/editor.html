@@ -209,7 +209,7 @@
         const want = openAfter; openAfter = false;
         const wait = (n) => {
           const d = f.contentDocument, b = d && d.querySelector('.gc-tool[data-act="open"]');
-          if (d && d.querySelector('.gc-head') && b && !d.querySelector('.gc-loading:not([hidden])')) {
+          if (d && b) {
             $('#status').textContent = '预览已更新';
             // the renderer ignores a tap until the card is in, so keep tapping till it opens
             const tryOpen = (k) => { if (b.getAttribute('aria-pressed') === 'true' || k <= 0) return; b.click(); setTimeout(() => tryOpen(k - 1), 1200); };

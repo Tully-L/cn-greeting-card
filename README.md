@@ -42,7 +42,7 @@ python3 cn-greeting-card/scripts/make_card.py --image 画.jpg \
   --effects snow --script pinyon --cjk zhisong -o 贺卡.html
 ```
 
-或者写一份 `card.json`（参考 [examples/](examples/)）：
+或者写一份 `card.json`（参考 [examples/](examples/)，构建好的页面在 [docs/cards/](docs/cards/)）：
 
 ```bash
 python3 cn-greeting-card/scripts/make_card.py examples/christmas/card.json
