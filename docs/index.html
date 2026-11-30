@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文 3D 贺卡示例</title>
+<style>
+  body { margin: 0; font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif; background: #f7f4ee; color: #2a2622; }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font-weight: 600; margin: 0 0 8px; }
+  p { color: #6b625a; line-height: 1.7; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 28px; }
+  a.card { display: block; background: #fff; border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+  a.card img { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+  a.card div { padding: 14px 16px; }
+  a.card b { display: block; margin-bottom: 4px; }
+  a.card span { font-size: 14px; color: #8a8076; }
+  footer { margin-top: 40px; font-size: 13px; color: #8a8076; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>中文 3D 贺卡</h1>
+  <p>点开任意一张：轻点贺卡打开，左右拖动翻到背面，移动鼠标看烫金和颜料反光。每张都是单个 HTML 文件，可以直接发给朋友。</p>
+  <div class="grid">
+    <a class="card" href="cards/birthday.html"><img src="images/birthday-front.jpg" alt="生日卡封面"><div><b>生日卡</b><span>金色烫箔 · 爱心 · 闪光</span></div></a>
+    <a class="card" href="cards/christmas.html"><img src="images/christmas-front.jpg" alt="圣诞卡封面"><div><b>圣诞卡</b><span>飘雪 · 烛光 · 小鹿呼吸</span></div></a>
+  </div>
+  <footer>源码与用法：<a href="https://github.com/Tully-L/cn-greeting-card">github.com/Tully-L/cn-greeting-card</a> · 基于 <a href="https://github.com/annnguyentt/interactive-greeting-card-skill">annnguyentt/interactive-greeting-card-skill</a>（MIT）二次开发</footer>
+</main>
+</body>
+</html>

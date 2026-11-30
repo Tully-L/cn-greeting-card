@@ -1,0 +1,29 @@
+{
+  "title": "生日快乐",
+  "image": "absolutely-cute.webp",
+  "alt": "金色烫箔字样 You're absolutely cute，下方是水彩郁金香、鸢尾和水仙花丛，点缀金色叶片。",
+  "finish": "foil",
+  "foil": {
+    "colour": "gold",
+    "on": "colour",
+    "pick": [
+      208,
+      146,
+      21
+    ],
+    "amount": 0.4,
+    "area": [
+      130,
+      150,
+      660,
+      360
+    ]
+  },
+  "paper": "white",
+  "message": "Joyeux Anniversaire\n生日快乐！\n愿你今年\n自在又开心。",
+  "effects": {
+    "sparkle": true,
+    "hearts": true
+  },
+  "name": "Joyeux Anniversaire"
+}

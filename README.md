@@ -1,0 +1,68 @@
+# cn-greeting-card 中文 3D 贺卡
+
+一张图 + 一句话，生成一张能打开、能翻面、会反光的 3D 中文贺卡：单个 HTML 文件，离线可用，内页是西文花体配中文宋体。
+
+<p>
+  <img src="docs/images/birthday-front.jpg" width="49%" alt="生日卡封面：金色烫箔字样与水彩花丛">
+  <img src="docs/images/birthday-inside.jpg" width="49%" alt="生日卡内页：Joyeux Anniversaire 花体与中文宋体祝福">
+</p>
+
+**在线演示：** https://tully-l.github.io/cn-greeting-card/
+
+> 基于 [annnguyentt/interactive-greeting-card-skill](https://github.com/annnguyentt/interactive-greeting-card-skill)（MIT，作者 Ann Nguyen）二次开发。
+
+## 这一版改了什么
+
+- **中文不再是系统黑体**：贺卡里有中文时，自动用霞鹜新致宋（默认）或霞鹜文楷，只按卡片实际用到的字子集化后嵌进页面，一张卡通常只多几十 KB。
+- **西文花体可选**：`"script"` 可选 `pinyon`（英式铜版体，默认）、`greatvibes`、`parisienne`（法式）、`italianno`、`caveat`（原版手写体）。4 种花体对比见 [docs/font-compare.png](docs/font-compare.png)。
+- 中文卡的页面标题、操作提示、读屏说明自动变中文，`lang="zh-CN"`。
+- 两个中文示例：金箔生日卡、会动的圣诞卡（飘雪、烛光闪烁、夕阳呼吸光、小鹿呼吸）。
+
+## 怎么用（作为 Claude Code / Codex skill 安装）
+
+```bash
+git clone https://github.com/Tully-L/cn-greeting-card.git
+# Claude Code
+cp -R cn-greeting-card/cn-greeting-card ~/.claude/skills/
+# Codex
+cp -R cn-greeting-card/cn-greeting-card ~/.codex/skills/
+pip install pillow fonttools brotli
+```
+
+装好后直接对 AI 说：「用这张画做一张圣诞贺卡，里面写：圣诞快乐……」即可。
+
+## 一行命令生成
+
+```bash
+python3 cn-greeting-card/scripts/make_card.py --image 画.jpg \
+  --message "Joyeux Noël\n圣诞快乐！\n愿这个冬天\n有雪，有光，\n还有你。" \
+  --effects snow --script pinyon --cjk zhisong -o 贺卡.html
+```
+
+或者写一份 `card.json`（参考 [examples/](examples/)）：
+
+```bash
+python3 cn-greeting-card/scripts/make_card.py examples/christmas/card.json
+```
+
+**中文字体说明**：完整字体不放在仓库里（10–25 MB）。第一次生成中文卡时会自动从 GitHub 下载到 `~/.cache/cn-greeting-card/`，之后不再下载。网络不通时可以手动下载后放进 `cn-greeting-card/assets/fonts/`，或用环境变量 `CN_GREETING_FONT_DIR` 指向所在目录：
+
+- 霞鹜新致宋：https://github.com/lxgw/LxgwNeoZhiSong/releases （`LXGWNeoZhiSong.ttf`）
+- 霞鹜文楷：https://github.com/lxgw/LxgwWenKai/releases （`LXGWWenKai-Medium.ttf`）
+
+写文案的小建议：一行一个短句，西文花体放第一行；中文长句会按字断行，可能把「。」单独挤到下一行。
+
+## 示例
+
+| 生日卡（金色烫箔、爱心、闪光） | 圣诞卡（飘雪、烛光、小鹿呼吸） |
+| --- | --- |
+| ![生日卡内页](docs/images/birthday-inside.jpg) | ![圣诞卡内页](docs/images/christmas-inside.jpg) |
+| [打开在线版](https://tully-l.github.io/cn-greeting-card/cards/birthday.html) | [打开在线版](https://tully-l.github.io/cn-greeting-card/cards/christmas.html) |
+
+## 致谢与协议
+
+- 原项目：[annnguyentt/interactive-greeting-card-skill](https://github.com/annnguyentt/interactive-greeting-card-skill)，MIT，Copyright (c) 2026 Ann Nguyen。本仓库沿用 MIT，见 [LICENSE](LICENSE)。
+- 中文字体：[霞鹜新致宋](https://github.com/lxgw/LxgwNeoZhiSong)、[霞鹜文楷](https://github.com/lxgw/LxgwWenKai)，SIL OFL 1.1，作者 LXGW。
+- 西文字体：Caveat、Pinyon Script、Great Vibes、Parisienne、Italianno，均为 SIL OFL 1.1，来自 Google Fonts，许可文本在 `cn-greeting-card/assets/licenses/`。
+- 渲染器内置 three.js（MIT）。
+- 示例插画来自原仓库。

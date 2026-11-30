@@ -1,0 +1,77 @@
+{
+  "title": "圣诞快乐",
+  "image": "fawn-painting.webp",
+  "alt": "冬青树下，一只围着红围巾的小鹿睡在格子野餐布上，旁边是点着蜡烛的提灯、苹果篮和礼物盒，远处夕阳落在山后。",
+  "name": "Joyeux Noël",
+  "finish": "paint",
+  "paper": "cream",
+  "message": "Joyeux Noël\n圣诞快乐！\n愿这个冬天\n有雪，有光，\n还有你。",
+  "effects": {
+    "snow": true
+  },
+  "live": {
+    "glows": [
+      {
+        "at": [
+          238,
+          793
+        ],
+        "r": 19,
+        "reach": 300,
+        "color": [
+          1,
+          0.69,
+          0.34
+        ],
+        "kind": "flame",
+        "rake": 1.1,
+        "halo": 0.55,
+        "emit": 1,
+        "wash": 0.05,
+        "tap": [
+          238,
+          800,
+          60
+        ]
+      },
+      {
+        "at": [
+          627,
+          475
+        ],
+        "r": 30,
+        "reach": 220,
+        "color": [
+          1,
+          0.78,
+          0.5
+        ],
+        "kind": "breathe",
+        "rake": 0.4,
+        "halo": 0.2,
+        "emit": 0.6,
+        "wash": 0.02
+      }
+    ],
+    "movers": {
+      "fawn": {
+        "pivot": [
+          480,
+          900
+        ],
+        "area": [
+          480,
+          835,
+          140,
+          75
+        ],
+        "soft": 0.45,
+        "breathe": [
+          0.035,
+          0.22
+        ],
+        "react": "sigh"
+      }
+    }
+  }
+}
