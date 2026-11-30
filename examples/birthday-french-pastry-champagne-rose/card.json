@@ -1,0 +1,24 @@
+{
+  "title": "法式甜点与香槟玫瑰",
+  "image": "birthday-french-pastry-champagne-rose.webp",
+  "alt": "法式甜点与香槟玫瑰，金箔烫印风格贺卡插画",
+  "name": "Joyeux Anniversaire",
+  "shape": "original",
+  "finish": "foil",
+  "foil": {
+    "colour": "gold",
+    "on": "colour",
+    "pick": [
+      205,
+      165,
+      85
+    ],
+    "amount": 0.18
+  },
+  "paper": "white",
+  "message": "Joyeux Anniversaire\n生日快乐！\n愿你今年\n自在又开心。",
+  "effects": {
+    "hearts": true,
+    "sparkle": true
+  }
+}

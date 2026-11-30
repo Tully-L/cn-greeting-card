@@ -1,0 +1,23 @@
+{
+  "title": "圣诞树与礼物",
+  "image": "xmas-tree-gifts-ribbon.webp",
+  "alt": "圣诞树与礼物，金箔烫印风格贺卡插画",
+  "name": "Joyeux Noël",
+  "shape": "original",
+  "finish": "foil",
+  "foil": {
+    "colour": "gold",
+    "on": "colour",
+    "pick": [
+      205,
+      165,
+      85
+    ],
+    "amount": 0.32
+  },
+  "paper": "cream",
+  "message": "Joyeux Noël\n圣诞快乐！\n愿这个冬天\n有雪，有光，\n还有你。",
+  "effects": {
+    "snow": true
+  }
+}
