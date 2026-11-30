@@ -19,5 +19,8 @@
   "message": "Merry Christmas\n圣诞快乐！\n愿这个冬天\n有雪，有光，\n还有你。",
   "effects": {
     "snow": true
+  },
+  "extras": {
+    "tune": "christmas"
   }
 }

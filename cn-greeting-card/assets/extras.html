@@ -1,0 +1,112 @@
+<style>
+.gx-seal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:20;background:rgba(250,246,238,.55);backdrop-filter:blur(2px);cursor:pointer;transition:opacity .6s ease .35s}
+.gx-wax{position:relative;width:132px;height:132px;transition:transform .25s}
+.gx-seal:hover .gx-wax{transform:scale(1.05) rotate(-3deg)}
+.gx-half{position:absolute;inset:0;transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .55s}
+.gx-half.l{clip-path:polygon(0 0,52% 0,44% 30%,56% 52%,46% 74%,54% 100%,0 100%)}
+.gx-half.r{clip-path:polygon(52% 0,100% 0,100% 100%,54% 100%,46% 74%,56% 52%,44% 30%)}
+.gx-seal.cracked .gx-half.l{transform:translate(-26px,14px) rotate(-18deg);opacity:0}
+.gx-seal.cracked .gx-half.r{transform:translate(26px,18px) rotate(16deg);opacity:0}
+.gx-seal.cracked{opacity:0;pointer-events:none}
+.gx-tip{position:absolute;bottom:-38px;left:50%;transform:translateX(-50%);white-space:nowrap;font:13px -apple-system,"PingFang SC",sans-serif;color:#7a6a58;letter-spacing:.1em}
+.gx-confetti{position:fixed;inset:0;pointer-events:none;z-index:15}
+.gx-music{position:fixed;top:16px;right:16px;z-index:25;width:40px;height:40px;border-radius:50%;border:1px solid rgba(120,100,70,.35);background:rgba(255,255,255,.75);color:#8a6a2e;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gx-music[aria-pressed="false"] .on,.gx-music[aria-pressed="true"] .off{display:none}
+</style>
+<div class="gx-seal" role="button" tabindex="0" aria-label="点击揭开火漆封印">
+  <div class="gx-wax">
+    <svg class="gx-half l" viewBox="0 0 120 120" aria-hidden="true"><use href="#gx-wax"/></svg>
+    <svg class="gx-half r" viewBox="0 0 120 120" aria-hidden="true"><use href="#gx-wax"/></svg>
+    <span class="gx-tip">点击揭开封印</span>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <radialGradient id="gx-g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#c8323a"/><stop offset=".6" stop-color="#8e1a22"/><stop offset="1" stop-color="#5e0d14"/></radialGradient>
+  <g id="gx-wax">
+    <path d="M60 4c9 0 12 6 20 8s15-1 20 6 2 13 6 20 11 10 10 19-8 11-8 19 5 14-1 21-14 3-21 8-9 12-18 12-12-7-20-9-15 2-20-5-1-13-6-20-11-10-10-19 8-11 8-19-5-14 1-21 14-3 21-8 9-12 18-12z" fill="url(#gx-g)"/>
+    <circle cx="60" cy="60" r="34" fill="none" stroke="#5a0b12" stroke-width="2" opacity=".55"/>
+    <circle cx="60" cy="60" r="30" fill="none" stroke="#e0757a" stroke-width="1" opacity=".35"/>
+    <path d="M60 38c4 8 10 10 18 10-7 4-10 9-8 18-6-5-14-5-20 0 2-9-1-14-8-18 8 0 14-2 18-10z" fill="#5a0b12" opacity=".6"/>
+  </g>
+</defs></svg>
+<canvas class="gx-confetti"></canvas>
+<button type="button" class="gx-music" aria-pressed="false" aria-label="音乐盒" title="音乐盒">
+  <svg class="off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M3 3l18 18"/></svg>
+  <svg class="on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+</button>
+<script>
+(() => {
+  if (/[?&]record\b/.test(location.search)) { document.querySelectorAll('.gx-seal,.gx-confetti,.gx-music').forEach((n) => n.remove()); return; }
+  const want = __EXTRAS__;
+  const seal = document.querySelector('.gx-seal'), cv = document.querySelector('.gx-confetti'), music = document.querySelector('.gx-music');
+  const openBtn = () => document.querySelector('.gc-tool[data-act="open"]');
+  // gold confetti and stars, whenever the card is opened
+  const g = cv.getContext('2d'); let bits = [], raf = 0;
+  const size = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
+  size(); addEventListener('resize', size);
+  const golds = ['#d4af37', '#f3d77a', '#b8860b', '#fff1b8', '#e8c26a'];
+  function burst() {
+    if (!want.confetti) return;
+    const cx = cv.width / 2, cy = cv.height * 0.45, d = devicePixelRatio;
+    for (let i = 0; i < 160; i++) {
+      const a = Math.random() * Math.PI * 2, v = (4 + Math.random() * 9) * d;
+      bits.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4 * d, r: (3 + Math.random() * 4) * d, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: golds[i % golds.length], star: i % 5 === 0, life: 1 });
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function tick() {
+    g.clearRect(0, 0, cv.width, cv.height);
+    bits = bits.filter((b) => b.life > 0);
+    for (const b of bits) {
+      b.vy += 0.18 * devicePixelRatio; b.vx *= 0.985; b.vy *= 0.985; b.x += b.vx; b.y += b.vy; b.rot += b.vr; b.life -= 0.008;
+      g.save(); g.globalAlpha = Math.max(0, Math.min(1, b.life * 1.6)); g.translate(b.x, b.y); g.rotate(b.rot); g.fillStyle = b.c;
+      if (b.star) { g.beginPath(); for (let k = 0; k < 8; k++) { const rr = k % 2 ? b.r * 0.4 : b.r * 1.4; g.lineTo(Math.cos(k * Math.PI / 4) * rr, Math.sin(k * Math.PI / 4) * rr); } g.fill(); }
+      else g.fillRect(-b.r, -b.r * 0.45, b.r * 2, b.r * 0.9);
+      g.restore();
+    }
+    raf = bits.length ? requestAnimationFrame(tick) : 0;
+  }
+  // the open button's aria-pressed follows the card, however it was opened (tap, key, button)
+  const watch = () => { const b = openBtn(); if (!b) return setTimeout(watch, 300); new MutationObserver(() => { if (b.getAttribute('aria-pressed') === 'true') burst(); }).observe(b, { attributes: true, attributeFilter: ['aria-pressed'] }); };
+  watch();
+  // the wax seal: tap it, it cracks, then the card opens
+  if (!want.seal) seal.remove();
+  else {
+    const crack = () => {
+      if (seal.classList.contains('cracked')) return;
+      seal.classList.add('cracked'); chime([1568, 2093], 0.12);
+      setTimeout(() => { const b = openBtn(); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); }, 450);
+      setTimeout(() => seal.remove(), 1200);
+    };
+    seal.addEventListener('click', crack);
+    seal.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); crack(); } });
+  }
+  // a music box, made with Web Audio, silent until asked
+  let ac = null, timer = 0;
+  function chime(freqs, gap, vol = 0.12) {
+    if (!ac) return;
+    freqs.forEach((f, i) => {
+      const t = ac.currentTime + i * gap, o = ac.createOscillator(), o2 = ac.createOscillator(), v = ac.createGain();
+      o.type = 'sine'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 4.01;
+      const v2 = ac.createGain(); v2.gain.value = 0.18; o2.connect(v2).connect(v);
+      v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(vol, t + 0.01); v.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+      o.connect(v).connect(ac.destination); o.start(t); o2.start(t); o.stop(t + 1.7); o2.stop(t + 1.7);
+    });
+  }
+  const N = { C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880, B4: 493.88, G4: 392, C6: 1046.5 };
+  const tune = want.tune === 'birthday'
+    ? ['G4', 'G4', 'A5', 'G4', 'C5', 'B4', '-', 'G4', 'G4', 'A5', 'G4', 'D5', 'C5', '-']
+    : ['E5', 'E5', 'E5', '-', 'E5', 'E5', 'E5', '-', 'E5', 'G5', 'C5', 'D5', 'E5', '-', '-', '-'];
+  if (want.tune === 'birthday') N.A5 = 440; // happy birthday sits a step lower
+  let step = 0;
+  function play() { const n = tune[step++ % tune.length]; if (n !== '-') chime([N[n] * 2], 0, 0.09); }
+  if (!want.music) music.remove();
+  else music.addEventListener('click', () => {
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    const on = music.getAttribute('aria-pressed') !== 'true';
+    music.setAttribute('aria-pressed', String(on));
+    clearInterval(timer);
+    if (on) { ac.resume(); step = 0; play(); timer = setInterval(play, 340); }
+  });
+})();
+</script>

@@ -25,5 +25,8 @@
     "sparkle": true,
     "hearts": true
   },
-  "name": "Joyeux Anniversaire"
+  "name": "Joyeux Anniversaire",
+  "extras": {
+    "tune": "birthday"
+  }
 }

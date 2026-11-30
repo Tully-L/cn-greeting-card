@@ -20,5 +20,8 @@
   "effects": {
     "hearts": true,
     "sparkle": true
+  },
+  "extras": {
+    "tune": "birthday"
   }
 }

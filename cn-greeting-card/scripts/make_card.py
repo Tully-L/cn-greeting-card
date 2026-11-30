@@ -35,7 +35,7 @@ PAPERS = ('white', 'cream', 'blush', 'sage', 'sky', 'midnight')
 FOIL_ON = ('details', 'darks', 'colour', 'none')
 FOIL_KEYS = ('colour', 'color', 'on', 'amount', 'pick', 'pickAt', 'border', 'area')
 EFFECTS = ('snow', 'hearts', 'fireflies', 'shootingStars', 'sparkle')
-PAGE_KEYS = ('title', 'description', 'lang', 'page', 'cards', 'script', 'cjk')
+PAGE_KEYS = ('title', 'description', 'lang', 'page', 'cards', 'script', 'cjk', 'extras')
 CARD_KEYS = (
     'image', 'alt', 'name', 'shape', 'finish', 'foil', 'paper', 'message', 'messageAt', 'back',
     'signature', 'link', 'inside', 'effects', 'live', 'relief', 'script', 'cjk',
@@ -500,6 +500,18 @@ def build(config, base_dir, out, max_side=MAX_SIDE, check_only=False):
         .replace('__CARD_DATA__', json_safe(json.dumps(data, ensure_ascii=False)))
         .replace('__RENDERER__', script_safe(renderer))
     )
+    # extras (a wax seal to crack, gold confetti on opening, a music box): on for Chinese cards,
+    # "extras": false turns them off, or give some: {"seal": true, "confetti": true, "music": true, "tune": "birthday"}
+    extras = config.get('extras', zh)
+    if extras:
+        want = {'seal': True, 'confetti': True, 'music': True, 'tune': 'christmas'}
+        if isinstance(extras, dict):
+            want.update(extras)
+        snippet = open(os.path.join(ASSETS, 'extras.html'), encoding='utf-8').read()
+        snippet = snippet.replace('__EXTRAS__', json.dumps(want))
+        page_html = page_html.replace('</body>', snippet + '\n</body>', 1)
+    if zh:
+        page_html = page_html.replace('Opening the envelope…', '正在拆信封…')
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, 'w', encoding='utf-8') as f:
         f.write(page_html)
