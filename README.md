@@ -7,7 +7,7 @@
   <img src="docs/images/birthday-inside.jpg" width="49%" alt="生日卡内页：Joyeux Anniversaire 花体与中文宋体祝福">
 </p>
 
-**在线演示：** https://tully-l.github.io/cn-greeting-card/
+**在线演示：** https://tully-l.github.io/cn-greeting-card/ ｜ **在线编辑器：** https://tully-l.github.io/cn-greeting-card/editor.html
 
 > 基于 [annnguyentt/interactive-greeting-card-skill](https://github.com/annnguyentt/interactive-greeting-card-skill)（MIT，作者 Ann Nguyen）二次开发。
 
@@ -15,6 +15,9 @@
 
 - **中文不再是系统黑体**：贺卡里有中文时，自动用霞鹜新致宋（默认）或霞鹜文楷，只按卡片实际用到的字子集化后嵌进页面，一张卡通常只多几十 KB。
 - **西文花体可选**：`"script"` 可选 `pinyon`（英式铜版体，默认）、`greatvibes`、`parisienne`（法式）、`italianno`、`caveat`（原版手写体）。4 种花体对比见 [docs/font-compare.png](docs/font-compare.png)。
+- **在线编辑器**（docs/editor.html）：改花体标题/中文祝福/署名，选金箔色、纸张色、墨水色、花体字体，换内置插画或上传自己的图片（只在浏览器里处理），开关飘雪/爱心/闪光/萤火，一键下载离线 HTML。编辑器内置常用 3755 字的霞鹜新致宋子集（641 KB）。
+- **加料**：中文卡默认带火漆封口（点击裂开后开卡）、开卡金色纸屑、Web Audio 音乐盒（默认静音），`"extras": false` 关闭。
+- 墨水颜色：`"ink": "#801622"` 之类，默认近黑。
 - 中文卡的页面标题、操作提示、读屏说明自动变中文，`lang="zh-CN"`。
 - 两个中文示例：金箔生日卡、会动的圣诞卡（飘雪、烛光闪烁、夕阳呼吸光、小鹿呼吸）。
 
@@ -65,4 +68,4 @@ python3 cn-greeting-card/scripts/make_card.py examples/christmas/card.json
 - 中文字体：[霞鹜新致宋](https://github.com/lxgw/LxgwNeoZhiSong)、[霞鹜文楷](https://github.com/lxgw/LxgwWenKai)，SIL OFL 1.1，作者 LXGW。
 - 西文字体：Caveat、Pinyon Script、Great Vibes、Parisienne、Italianno，均为 SIL OFL 1.1，来自 Google Fonts，许可文本在 `cn-greeting-card/assets/licenses/`。
 - 渲染器内置 three.js（MIT）。
-- 示例插画来自原仓库。
+- 示例插画：小鹿、金色花丛来自原仓库；其余为用即梦生成的原创插画（含 3 张原创萌系潮玩风）。不收录任何受版权保护的 IP 形象。

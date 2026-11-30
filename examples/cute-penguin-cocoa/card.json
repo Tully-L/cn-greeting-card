@@ -1,0 +1,19 @@
+{
+  "title": "企鹅可可",
+  "image": "cute-penguin-cocoa.webp",
+  "alt": "企鹅可可，原创萌系潮玩风贺卡插画",
+  "name": "Merry Christmas",
+  "shape": "original",
+  "finish": "paint",
+  "foil": {
+    "on": "none"
+  },
+  "paper": "cream",
+  "message": "Merry Christmas\n圣诞快乐！\n愿这个冬天\n有雪，有光，\n还有你。",
+  "effects": {
+    "snow": true
+  },
+  "extras": {
+    "tune": "christmas"
+  }
+}

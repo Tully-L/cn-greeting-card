@@ -9,6 +9,11 @@
   main { max-width: 960px; margin: 0 auto; padding: 48px 20px; }
   h1 { font-weight: 600; margin: 0 0 8px; }
   p { color: #6b625a; line-height: 1.7; }
+  .cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 22px 24px; border-radius: 14px; background: #2a2622; color: #fff; text-decoration: none; }
+  .cta b { font-size: 20px; display: block; margin-bottom: 4px; }
+  .cta span { font-size: 14px; color: #d8cfc2; }
+  .cta i { font-style: normal; flex: 0 0 auto; padding: 10px 18px; border-radius: 99px; background: #d6aa5c; color: #2a2622; font-weight: 600; }
+  h2 { font-size: 16px; margin: 32px 0 0; color: #5a5048; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 28px; }
   a.card { display: block; background: #fff; border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
   a.card img { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
@@ -23,6 +28,8 @@
 <main>
   <h1>中文 3D 贺卡</h1>
   <p>点开任意一张：轻点贺卡打开，左右拖动翻到背面，移动鼠标看烫金和颜料反光。每张都是单个 HTML 文件，可以直接发给朋友。内页是 Pinyon Script 西文花体配霞鹜新致宋中文。</p>
+  <a class="cta" href="editor.html"><div><b>自己做一张</b><span>改文字、换颜色和字体、上传自己的图片，一键下载离线贺卡</span></div><i>打开编辑器</i></a>
+  <h2>示例贺卡</h2>
   <div class="grid">
     <a class="card" href="cards/birthday.html"><img src="images/birthday-front.jpg" alt="生日卡封面"><div><b>生日卡</b><span>Joyeux Anniversaire · 金色烫箔 · 爱心</span></div></a>
     <a class="card" href="cards/christmas.html"><img src="images/christmas-front.jpg" alt="圣诞卡封面"><div><b>圣诞卡</b><span>Joyeux Noël · 飘雪 · 烛光 · 小鹿呼吸</span></div></a>
@@ -33,8 +40,11 @@
     <a class="card" href="cards/xmas-tree-gifts-ribbon.html"><img src="images/xmas-tree-gifts-ribbon-front.jpg" alt="圣诞树与礼物封面"><div><b>圣诞树与礼物</b><span>Joyeux Noël · 金色彩带 · 飘雪</span></div></a>
     <a class="card" href="cards/birthday-watercolor-bouquet-gold-leaves.html"><img src="images/birthday-watercolor-bouquet-gold-leaves-front.jpg" alt="金叶水彩花束封面"><div><b>金叶水彩花束</b><span>Joyeux Anniversaire · 金箔叶片 · 爱心</span></div></a>
     <a class="card" href="cards/birthday-french-pastry-champagne-rose.html"><img src="images/birthday-french-pastry-champagne-rose-front.jpg" alt="法式甜点与香槟玫瑰封面"><div><b>法式甜点与香槟玫瑰</b><span>Joyeux Anniversaire · 金边 · 爱心</span></div></a>
+    <a class="card" href="cards/cute-bunny-birthday.html"><img src="images/cute-bunny-birthday-front.jpg" alt="萌兔生日封面"><div><b>萌兔生日</b><span>Happy Birthday · 原创潮玩风 · 爱心</span></div></a>
+    <a class="card" href="cards/cute-penguin-cocoa.html"><img src="images/cute-penguin-cocoa-front.jpg" alt="企鹅可可封面"><div><b>企鹅可可</b><span>Merry Christmas · 原创潮玩风 · 飘雪</span></div></a>
+    <a class="card" href="cards/cute-bear-star.html"><img src="images/cute-bear-star-front.jpg" alt="小熊抱星封面"><div><b>小熊抱星</b><span>Merry Christmas · 原创潮玩风 · 飘雪</span></div></a>
   </div>
-  <footer>源码与用法：<a href="https://github.com/Tully-L/cn-greeting-card">github.com/Tully-L/cn-greeting-card</a> · 基于 <a href="https://github.com/annnguyentt/interactive-greeting-card-skill">annnguyentt/interactive-greeting-card-skill</a>（MIT）二次开发</footer>
+  <footer>源码与用法：<a href="https://github.com/Tully-L/cn-greeting-card">github.com/Tully-L/cn-greeting-card</a> · 基于 <a href="https://github.com/annnguyentt/interactive-greeting-card-skill">annnguyentt/interactive-greeting-card-skill</a>（MIT）二次开发<br>页面中的插画为原创或来自原项目；上传图片时请使用你有权使用的图片。</footer>
 </main>
 </body>
 </html>

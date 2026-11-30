@@ -1,0 +1,20 @@
+{
+  "title": "萌兔生日",
+  "image": "cute-bunny-birthday.webp",
+  "alt": "萌兔生日，原创萌系潮玩风贺卡插画",
+  "name": "Happy Birthday",
+  "shape": "original",
+  "finish": "paint",
+  "foil": {
+    "on": "none"
+  },
+  "paper": "white",
+  "message": "Happy Birthday\n生日快乐！\n愿你今年\n自在又开心。",
+  "effects": {
+    "hearts": true,
+    "sparkle": true
+  },
+  "extras": {
+    "tune": "birthday"
+  }
+}

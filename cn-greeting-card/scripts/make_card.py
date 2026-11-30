@@ -35,7 +35,7 @@ PAPERS = ('white', 'cream', 'blush', 'sage', 'sky', 'midnight')
 FOIL_ON = ('details', 'darks', 'colour', 'none')
 FOIL_KEYS = ('colour', 'color', 'on', 'amount', 'pick', 'pickAt', 'border', 'area')
 EFFECTS = ('snow', 'hearts', 'fireflies', 'shootingStars', 'sparkle')
-PAGE_KEYS = ('title', 'description', 'lang', 'page', 'cards', 'script', 'cjk', 'extras')
+PAGE_KEYS = ('title', 'description', 'lang', 'page', 'cards', 'script', 'cjk', 'extras', 'ink')
 CARD_KEYS = (
     'image', 'alt', 'name', 'shape', 'finish', 'foil', 'paper', 'message', 'messageAt', 'back',
     'signature', 'link', 'inside', 'effects', 'live', 'relief', 'script', 'cjk',
@@ -426,6 +426,17 @@ def cjk_font_css(text, weight, name=DEFAULT_CJK):
     return face(buf.getvalue(), weight)
 
 
+def ink_renderer(renderer, ink):
+    """The renderer, writing the letter in another ink: "#rrggbb" or [r, g, b]."""
+    if not ink:
+        return renderer
+    if isinstance(ink, str) and ink.startswith('#') and len(ink) == 7:
+        ink = [int(ink[i:i + 2], 16) for i in (1, 3, 5)]
+    if not (isinstance(ink, list) and len(ink) == 3):
+        raise CardError('"ink" must be "#rrggbb" or [r, g, b]')
+    return renderer.replace('rgba(22, 20, 26, 0.92)', 'rgba(%d, %d, %d, 0.92)' % tuple(ink), 1)
+
+
 def script_safe(text):
     """Script that can sit inside a <script> without ending it."""
     return text.replace('</', '<\\/').replace('<!--', '<\\!--')
@@ -498,7 +509,7 @@ def build(config, base_dir, out, max_side=MAX_SIDE, check_only=False):
         .replace('__CANVAS_LABEL__', html.escape(label))
         .replace('/*__FONTS__*/', font_css(card_text(cards), config.get('script', cards[0].get('script', DEFAULT_SCRIPT)), config.get('cjk', cards[0].get('cjk', DEFAULT_CJK))))
         .replace('__CARD_DATA__', json_safe(json.dumps(data, ensure_ascii=False)))
-        .replace('__RENDERER__', script_safe(renderer))
+        .replace('__RENDERER__', script_safe(ink_renderer(renderer, config.get('ink'))))
     )
     # extras (a wax seal to crack, gold confetti on opening, a music box): on for Chinese cards,
     # "extras": false turns them off, or give some: {"seal": true, "confetti": true, "music": true, "tune": "birthday"}

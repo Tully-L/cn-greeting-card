@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在线贺卡编辑器 · 中文 3D 贺卡</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif; background: #f7f4ee; color: #2a2622; }
+  .wrap { display: grid; grid-template-columns: 360px 1fr; height: 100vh; }
+  aside { overflow-y: auto; padding: 20px 20px 40px; background: #fff; border-right: 1px solid #ece6dc; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .sub { font-size: 12px; color: #8a8076; margin: 0 0 16px; }
+  .sub a { color: inherit; }
+  fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+  legend { font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #5a5048; }
+  label.f { display: block; font-size: 12px; color: #7a7068; margin: 8px 0 4px; }
+  input[type=text], textarea, select { width: 100%; font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid #ddd5c8; border-radius: 8px; background: #fffdf9; }
+  textarea { min-height: 92px; resize: vertical; line-height: 1.6; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row > * { flex: 1; }
+  .covers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .covers button { padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: #eee; cursor: pointer; aspect-ratio: 2 / 3; }
+  .covers button img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .covers button.on { border-color: #b8862b; }
+  .up { display: flex; align-items: center; justify-content: center; font-size: 12px; color: #7a6a58; background: #faf6ee !important; border: 1px dashed #cdbfa8 !important; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips label { font-size: 13px; display: flex; align-items: center; gap: 4px; padding: 5px 9px; border: 1px solid #e4dccf; border-radius: 99px; cursor: pointer; }
+  .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+  .swatches button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #d8cfc2; cursor: pointer; }
+  .swatches button.on { box-shadow: 0 0 0 2px #b8862b; }
+  input[type=color] { width: 34px; height: 30px; padding: 0; border: 0; background: none; flex: 0 0 34px; }
+  .actions { position: sticky; bottom: -40px; background: #fff; padding: 12px 0; display: flex; gap: 8px; }
+  .btn { flex: 1; font: inherit; font-size: 14px; padding: 11px; border-radius: 10px; border: 1px solid #2a2622; background: #2a2622; color: #fff; cursor: pointer; }
+  .btn.ghost { background: #fff; color: #2a2622; }
+  main { position: relative; }
+  iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+  .status { position: absolute; left: 16px; top: 12px; font-size: 12px; color: #8a8076; background: rgba(255,255,255,.8); padding: 4px 10px; border-radius: 99px; }
+  .note { font-size: 11px; color: #a0968c; margin-top: 18px; line-height: 1.6; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; grid-template-rows: 60vh auto; height: auto; } main { order: -1; height: 60vh; } aside { border-right: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <h1>在线贺卡编辑器</h1>
+  <p class="sub">改完右侧立刻重画。<a href="./">返回示例</a></p>
+
+  <fieldset>
+    <legend>文字</legend>
+    <label class="f" for="title">西文花体标题</label>
+    <input type="text" id="title" value="Joyeux Noël">
+    <label class="f" for="body">中文祝福（一行一句）</label>
+    <textarea id="body">圣诞快乐！
+愿这个冬天
+有雪，有光，
+还有你。</textarea>
+    <label class="f" for="sign">署名</label>
+    <input type="text" id="sign" value="" placeholder="例如：—— 小雨">
+  </fieldset>
+
+  <fieldset>
+    <legend>封面</legend>
+    <div class="covers" id="covers"></div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="row" style="margin-top:8px">
+      <div><label class="f" for="finish">工艺</label>
+        <select id="finish"><option value="foil">烫箔</option><option value="paint">厚涂颜料</option><option value="print">印刷</option></select></div>
+      <div><label class="f" for="foilOn">哪些地方烫箔</label>
+        <select id="foilOn"><option value="colour">金色部分</option><option value="details">线条细节</option><option value="darks">深色块</option><option value="none">不烫</option></select></div>
+    </div>
+    <label class="f" for="shape">卡片比例</label>
+    <select id="shape"><option value="original">按图片原比例</option><option value="portrait">竖版 5:7</option><option value="square">方形</option><option value="landscape">横版 7:5</option></select>
+  </fieldset>
+
+  <fieldset>
+    <legend>颜色</legend>
+    <label class="f">金箔颜色</label>
+    <div class="swatches" id="foils"></div>
+    <label class="f">纸张颜色</label>
+    <div class="row" style="gap:6px">
+      <div class="swatches" id="papers" style="flex:1"></div>
+      <input type="color" id="paperPick" value="#f6efe2" title="自定义纸张颜色">
+    </div>
+    <label class="f">墨水颜色</label>
+    <div class="swatches" id="inks"></div>
+    <label class="f" for="script">花体字体</label>
+    <select id="script">
+      <option value="pinyon">Pinyon Script（英式铜版体）</option>
+      <option value="greatvibes">Great Vibes（英式花体）</option>
+      <option value="parisienne">Parisienne（法式）</option>
+      <option value="italianno">Italianno（意式细花体）</option>
+    </select>
+  </fieldset>
+
+  <fieldset>
+    <legend>特效</legend>
+    <div class="chips">
+      <label><input type="checkbox" data-fx="snow"> 飘雪</label>
+      <label><input type="checkbox" data-fx="hearts"> 爱心</label>
+      <label><input type="checkbox" data-fx="sparkle"> 闪光</label>
+      <label><input type="checkbox" data-fx="fireflies"> 萤火</label>
+    </div>
+    <div class="chips" style="margin-top:8px">
+      <label><input type="checkbox" id="xSeal" checked> 火漆封口（下载版）</label>
+      <label><input type="checkbox" id="xConfetti" checked> 开卡纸屑</label>
+      <label><input type="checkbox" id="xMusic" checked> 音乐盒</label>
+    </div>
+  </fieldset>
+
+  <div class="actions">
+    <button class="btn ghost" id="openBtn" type="button">打开看内页</button>
+    <button class="btn" id="dl" type="button">下载这张卡</button>
+  </div>
+  <p class="note">上传的图片只在你的浏览器里处理，不会上传到服务器。请使用你有权使用的图片。<br>下载的是一个离线 HTML 文件，双击就能打开，也可以直接发给朋友。中文字体内置常用 3755 字（霞鹜新致宋），生僻字会退回系统字体。</p>
+</aside>
+<main>
+  <iframe id="view" title="贺卡预览"></iframe>
+  <span class="status" id="status">加载中…</span>
+</main>
+</div>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const PRESETS = [
+    { id: 'fawn-painting', name: '小鹿圣诞', kind: 'xmas', finish: 'paint', on: 'colour', paper: 'cream' },
+    { id: 'xmas-french-vintage-velvet-bow', name: '丝绒蝴蝶结', kind: 'xmas' },
+    { id: 'xmas-bells-holly-wreath', name: '铃铛花环', kind: 'xmas' },
+    { id: 'xmas-deer-snow-night', name: '雪夜小鹿', kind: 'xmas' },
+    { id: 'xmas-town-window-snow', name: '雪中小镇', kind: 'xmas', amount: 0.18 },
+    { id: 'xmas-tree-gifts-ribbon', name: '圣诞树', kind: 'xmas' },
+    { id: 'absolutely-cute', name: '烫金花丛', kind: 'bday', pick: [208, 146, 21], amount: 0.4, area: [130, 150, 660, 360], shape: 'portrait', paper: 'white' },
+    { id: 'birthday-watercolor-bouquet-gold-leaves', name: '金叶花束', kind: 'bday' },
+    { id: 'birthday-french-pastry-champagne-rose', name: '法式甜点', kind: 'bday', amount: 0.18 },
+    { id: 'cute-bunny-birthday', name: '萌兔生日', kind: 'bday', finish: 'paint', on: 'none' },
+    { id: 'cute-penguin-cocoa', name: '企鹅可可', kind: 'xmas', finish: 'paint', on: 'none' },
+    { id: 'cute-bear-star', name: '小熊抱星', kind: 'xmas', finish: 'paint', on: 'none' },
+  ];
+  const FOILS = { gold: '#d6aa5c', silver: '#c8cbd2', rose: '#e0a89a', copper: '#c27a4a', pink: '#eaa0b8', holo: 'linear-gradient(135deg,#9fe,#fbf,#ff9)' };
+  const PAPERS = { white: '#fbf9f5', cream: '#f4ecdc', blush: '#f5e1de', sage: '#dfe6d6', sky: '#dde8f0', midnight: '#20263a' };
+  const INKS = { '黑': 'rgba(22, 20, 26, 0.92)', '深红': 'rgba(128, 22, 34, 0.92)', '墨绿': 'rgba(24, 72, 48, 0.92)', '藏青': 'rgba(22, 38, 86, 0.92)', '金': 'rgba(170, 126, 42, 0.95)' };
+  const PEN = 'rgba(22, 20, 26, 0.92)';
+  const LATIN = 'U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20AC, U+2122';
+  const XMAS = { title: 'Joyeux Noël', body: '圣诞快乐！\n愿这个冬天\n有雪，有光，\n还有你。', fx: ['snow'], tune: 'christmas' };
+  const BDAY = { title: 'Joyeux Anniversaire', body: '生日快乐！\n愿你今年\n自在又开心。', fx: ['hearts', 'sparkle'], tune: 'birthday' };
+
+  const state = { preset: PRESETS[0], image: null, uploaded: false, foil: 'gold', paper: 'cream', ink: '黑', tune: 'christmas' };
+  const assets = {};
+  const b64 = (buf) => new Promise((done) => { const r = new FileReader(); r.onload = () => done(r.result.split(',')[1]); r.readAsDataURL(new Blob([buf])); });
+  const dataUrl = (blob) => new Promise((done) => { const r = new FileReader(); r.onload = () => done(r.result); r.readAsDataURL(blob); });
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  async function load() {
+    const [tpl, js, extras, cjk, ...scripts] = await Promise.all([
+      fetch('editor/template.html').then((r) => r.text()),
+      fetch('editor/greeting-card.js').then((r) => r.text()),
+      fetch('editor/extras.html').then((r) => r.text()),
+      fetch('editor/fonts/zhisong-common.woff2').then((r) => r.arrayBuffer()).then(b64),
+      ...['pinyon', 'greatvibes', 'parisienne', 'italianno'].map((k) => fetch(`editor/fonts/${k}.woff2`).then((r) => r.arrayBuffer()).then(b64)),
+    ]);
+    Object.assign(assets, { tpl, js, extras, cjk, scripts: { pinyon: scripts[0], greatvibes: scripts[1], parisienne: scripts[2], italianno: scripts[3] } });
+  }
+
+  // the same page make_card.py writes, put together in the browser
+  function face(data, range) {
+    return `@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 400 700; font-display: block; src: url(data:font/woff2;base64,${data}) format('woff2')${range ? '; unicode-range: ' + range : ''}; }`;
+  }
+  function buildCard(forDownload) {
+    const p = state.preset;
+    const lines = [$('#title').value.trim(), ...$('#body').value.split('\n').map((s) => s.trim()).filter(Boolean)];
+    if ($('#sign').value.trim()) lines.push($('#sign').value.trim());
+    const finish = $('#finish').value, on = $('#foilOn').value;
+    const foil = { colour: state.foil, on };
+    if (on === 'colour') { foil.pick = p.pick || [205, 165, 85]; foil.amount = p.amount || 0.32; if (p.area && !state.uploaded) foil.area = p.area; }
+    const effects = {};
+    document.querySelectorAll('[data-fx]').forEach((c) => { if (c.checked) effects[c.dataset.fx] = true; });
+    const card = {
+      image: state.image, alt: state.uploaded ? '自定义封面图片' : p.name + ' 封面插画',
+      name: $('#title').value.trim() || p.name, shape: $('#shape').value, finish,
+      foil: finish === 'print' && on === 'none' ? 'none' : foil, paper: state.paper,
+      message: lines.join('\n'), effects,
+    };
+    const title = ($('#title').value.trim() || '贺卡');
+    const fonts = [face(assets.cjk), face(assets.scripts[$('#script').value], LATIN)].join('\n');
+    const json = JSON.stringify({ page: {}, cards: [card] }).replace(/</g, '\\u003c');
+    const renderer = assets.js.replace(PEN, INKS[state.ink]).replace(/<\//g, '<\\/').replace(/<!--/g, '<\\!--');
+    let html = assets.tpl
+      .replace('__LANG__', 'zh-CN').replace('__TITLE__', esc(title))
+      .replace('__DESCRIPTION__', '一张可以打开的 3D 贺卡，点一下就能打开。')
+      .replace('__HINT__', '点一下打开贺卡 · 左右拖动翻到背面')
+      .replace('__CANVAS_LABEL__', '一张 3D 贺卡。点它或按 O 键打开，读里面的字；左右拖动或按 T 键翻面。')
+      .replace('/*__FONTS__*/', () => fonts)
+      .replace('__CARD_DATA__', () => json)
+      .replace('__RENDERER__', () => renderer)
+      .replace('Opening the envelope…', '正在拆信封…');
+    const want = { seal: forDownload && $('#xSeal').checked, confetti: $('#xConfetti').checked, music: $('#xMusic').checked, tune: state.tune };
+    if (want.seal || want.confetti || want.music) html = html.replace('</body>', () => assets.extras.replace('__EXTRAS__', JSON.stringify(want)) + '\n</body>');
+    return html;
+  }
+
+  let timer = 0, openAfter = false;
+  function render(open) {
+    openAfter = openAfter || !!open;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      $('#status').textContent = '重画中…';
+      const f = $('#view');
+      f.onload = () => {
+        const want = openAfter; openAfter = false;
+        const wait = (n) => {
+          const d = f.contentDocument, b = d && d.querySelector('.gc-tool[data-act="open"]');
+          if (d && d.querySelector('.gc-head') && b && !d.querySelector('.gc-loading:not([hidden])')) {
+            $('#status').textContent = '预览已更新';
+            // the renderer ignores a tap until the card is in, so keep tapping till it opens
+            const tryOpen = (k) => { if (b.getAttribute('aria-pressed') === 'true' || k <= 0) return; b.click(); setTimeout(() => tryOpen(k - 1), 1200); };
+            if (want) setTimeout(() => tryOpen(15), 600);
+          } else if (n > 0) setTimeout(() => wait(n - 1), 300);
+          else $('#status').textContent = '预览已更新';
+        };
+        wait(60);
+      };
+      f.srcdoc = buildCard(false);
+    }, 500);
+  }
+
+  async function pickPreset(p, btn) {
+    state.preset = p; state.uploaded = false;
+    document.querySelectorAll('.covers button').forEach((b) => b.classList.toggle('on', b === btn));
+    state.image = await fetch(`editor/art/${p.id}.webp`).then((r) => r.blob()).then(dataUrl);
+    const k = p.kind === 'bday' ? BDAY : XMAS;
+    const prevKind = state.kind; state.kind = p.kind; state.tune = k.tune;
+    if (prevKind !== p.kind) {
+      $('#title').value = k.title; $('#body').value = k.body;
+      document.querySelectorAll('[data-fx]').forEach((c) => (c.checked = k.fx.includes(c.dataset.fx)));
+    }
+    $('#finish').value = p.finish || 'foil'; $('#foilOn').value = p.on || 'colour'; $('#shape').value = p.shape || 'original';
+    setPaper(p.paper || (p.kind === 'bday' ? 'white' : 'cream'));
+    render();
+  }
+
+  // a picture from the device: read here, shrunk to about 1000 px, never sent anywhere
+  $('#file').addEventListener('change', (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 1000 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      state.image = c.toDataURL('image/jpeg', 0.9); state.uploaded = true;
+      document.querySelectorAll('.covers button').forEach((b) => b.classList.toggle('on', b.classList.contains('up')));
+      $('#finish').value = 'foil'; $('#foilOn').value = 'details';
+      URL.revokeObjectURL(img.src); render();
+    };
+    img.src = URL.createObjectURL(file);
+  });
+
+  function swatches(el, map, key, onPick) {
+    for (const [k, v] of Object.entries(map)) {
+      const b = document.createElement('button'); b.type = 'button'; b.title = k; b.dataset.k = k; b.style.background = v;
+      b.addEventListener('click', () => onPick(k));
+      el.appendChild(b);
+    }
+  }
+  const mark = (el, k) => el.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.k === k));
+  function setPaper(k) { state.paper = k; mark($('#papers'), k); }
+  swatches($('#foils'), FOILS, 'foil', (k) => { state.foil = k; mark($('#foils'), k); render(); });
+  swatches($('#papers'), PAPERS, 'paper', (k) => { setPaper(k); render(true); });
+  swatches($('#inks'), Object.fromEntries(Object.entries(INKS).map(([k, v]) => [k, v])), 'ink', (k) => { state.ink = k; mark($('#inks'), k); render(true); });
+  mark($('#foils'), 'gold'); mark($('#inks'), '黑');
+  $('#paperPick').addEventListener('input', (e) => { state.paper = e.target.value; mark($('#papers'), ''); render(true); });
+
+  for (const id of ['title', 'body', 'sign']) $('#' + id).addEventListener('input', () => render(true));
+  for (const id of ['finish', 'foilOn', 'shape']) $('#' + id).addEventListener('change', () => render());
+  $('#script').addEventListener('change', () => render(true));
+  document.querySelectorAll('[data-fx], #xConfetti, #xMusic').forEach((c) => c.addEventListener('change', () => render()));
+  $('#openBtn').addEventListener('click', () => { const b = $('#view').contentDocument?.querySelector('.gc-tool[data-act="open"]'); b && b.click(); });
+  $('#dl').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([buildCard(true)], { type: 'text/html' }));
+    a.download = ($('#title').value.trim() || '贺卡').replace(/[\\/:*?"<>|]/g, '') + '.html';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  (async () => {
+    await load();
+    const box = $('#covers');
+    PRESETS.forEach((p, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.title = p.name;
+      b.innerHTML = `<img src="editor/art/${p.id}.webp" alt="${esc(p.name)}" loading="lazy">`;
+      b.addEventListener('click', () => pickPreset(p, b));
+      box.appendChild(b);
+    });
+    const up = document.createElement('button'); up.type = 'button'; up.className = 'up'; up.textContent = '上传图片';
+    up.addEventListener('click', () => $('#file').click());
+    box.appendChild(up);
+    pickPreset(PRESETS[0], box.querySelector('button'));
+  })().catch((e) => { $('#status').textContent = '加载失败：' + e.message; });
+})();
+</script>
+</body>
+</html>
