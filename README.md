@@ -1,13 +1,12 @@
 # cn-greeting-card 中文 3D 贺卡
 
-一张图 + 一句话，生成一张能打开、能翻面、会反光的 3D 中文贺卡：单个 HTML 文件，离线可用，内页是西文花体配中文宋体。
+想把一张画和一句祝福寄给朋友，可以做成一张会反光的 3D 贺卡。收件人用浏览器打开你发来的 HTML，点一下展开卡片，读里面的西文花体标题和中文祝福；左右拖动还能翻到背面。
 
-<p>
-  <img src="docs/images/birthday-front.jpg" width="49%" alt="生日卡封面：金色烫箔字样与水彩花丛">
-  <img src="docs/images/birthday-inside.jpg" width="49%" alt="生日卡内页：Joyeux Anniversaire 花体与中文宋体祝福">
-</p>
+1. 进入[在线编辑器](https://tully-l.github.io/cn-greeting-card/editor.html)，写上祝福和署名，选一张内置封面或上传自己的画。
+2. 点「打开看内页」，检查换行和字体，再点「下载这张卡」。得到的单个 HTML 文件可以离线打开，也可以直接发给朋友。
+3. 想先当收件人试一张？在[示例展厅](https://tully-l.github.io/cn-greeting-card/)挑一张卡打开。要在本地使用编辑器，在仓库根目录运行 `python3 -m http.server 8000 --directory docs`，再访问 `http://localhost:8000/editor.html`。
 
-**在线演示：** https://tully-l.github.io/cn-greeting-card/ ｜ **在线编辑器：** https://tully-l.github.io/cn-greeting-card/editor.html
+![编辑器实际运行画面，左侧填写祝福和署名，右侧展开圣诞贺卡查看排版](docs/images/editor-inside.png)
 
 > 基于 [annnguyentt/interactive-greeting-card-skill](https://github.com/annnguyentt/interactive-greeting-card-skill)（MIT，作者 Ann Nguyen）二次开发。
 
@@ -56,6 +55,13 @@ python3 cn-greeting-card/scripts/make_card.py examples/christmas/card.json
 写文案的小建议：一行一个短句，西文花体放第一行；中文长句会按字断行，可能把「。」单独挤到下一行。
 
 ## 示例
+
+同一张生日卡，合上时看封面的烫箔效果，打开后读内页祝福。
+
+<p>
+  <img src="docs/images/birthday-front.jpg" width="49%" alt="生日卡封面，金色烫箔字样与水彩花丛">
+  <img src="docs/images/birthday-inside.jpg" width="49%" alt="生日卡内页，Joyeux Anniversaire 花体与中文宋体祝福">
+</p>
 
 | 生日卡（金色烫箔、爱心、闪光） | 圣诞卡（飘雪、烛光、小鹿呼吸） |
 | --- | --- |
